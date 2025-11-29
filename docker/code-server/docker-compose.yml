@@ -1,0 +1,11 @@
+services:
+  code-server:
+    image: linuxserver/code-server
+    container_name: code-server
+    environment:
+      - PASSWORD=CHANGE_ME_CODE_SERVER_PASSWORD
+    volumes:
+      - /home/anass24/code:/config/workspace
+    ports:
+      - "8443:8443"
+    restart: unless-stopped
