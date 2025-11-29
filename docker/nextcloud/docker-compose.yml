@@ -1,0 +1,45 @@
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: mariadb
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    environment:
+      MYSQL_ROOT_PASSWORD: CHANGE_ME_DB_ROOT_PASSWORD
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: CHANGE_ME_DB_PASSWORD
+    ports:
+      - "3306:3306"
+    volumes:
+      - /data/mariadb:/var/lib/mysql
+
+  nextcloud:
+    image: nextcloud:stable
+    container_name: nextcloud
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    ports:
+      - "8081:80"
+    environment:
+      MYSQL_HOST: mariadb
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: CHANGE_ME_DB_PASSWORD
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: CHANGE_ME_NEXTCLOUD_ADMIN_PASSWORD
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1 192.168.0.24 cloud.example.com"
+    volumes:
+      - /data/nextcloud:/var/www/html
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    ports:
+      - "8083:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
