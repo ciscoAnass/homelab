@@ -1,0 +1,26 @@
+loglevel: debug
+tunnel: <YOUR_TUNNEL_ID>
+credentials-file: /root/.cloudflared/<YOUR_TUNNEL_ID>.json
+
+ingress:
+  - hostname: grafana.example.com
+    service: http://localhost:3000
+  - hostname: n8n.example.com
+    service: http://localhost:5678
+  - hostname: cloud.example.com
+    service: http://localhost:8081
+  - hostname: files.example.com
+    service: http://localhost:8082
+  - hostname: sql.example.com
+    service: http://localhost:8083
+  - hostname: movies.example.com
+    service: http://localhost:8096
+  - hostname: code.example.com
+    service: http://localhost:8443
+  - hostname: docker.example.com
+    service: http://localhost:9000
+  - hostname: cockpit.example.com
+    service: http://localhost:9091
+  - hostname: dashboard.example.com
+    service: http://localhost:8080
+  - service: http_status:404
